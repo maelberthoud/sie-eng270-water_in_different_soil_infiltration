@@ -1,8 +1,8 @@
-# Your Title Here
+# How the composition of a semi saturated soil affects water infiltration inside it.
 
 ## Project Description
 
-Describe the purpose of the program.
+The goal of this project is to study how the composition of a semi saturated soil (in terms of percentage of sand, silt, clay and its bulk density) affects the infiltration of pure water in 3 dimensions. For this, we created a mesh of 30 (x) by 30 (y) by 30 (z) nods that are each distant of 2 cm, so a 60 cm by 60 cm by 60 cm mesh. For computation, we used the 3D extended Richard's equation, which describes physically the rate of volumetric water content change over time on a chosen point of space. Picard's iteration method and SOR (Successive Over-Relaxation) methods are used for solving numerically the Richard's differential equation in the C code.
 
 ### Input files
 
