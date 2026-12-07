@@ -2,7 +2,7 @@
 
 ## Project Description
 
-The goal of this project is to study how the composition of a semi saturated soil (in terms of percentage of sand, silt, clay and its bulk density) affects the infiltration of pure water in 3 dimensions. For this, we created a mesh of 30 (x) by 30 (y) by 30 (z) nods that are each distant of 2 cm, so a 60 cm by 60 cm by 60 cm mesh. For computation, we used the 3D extended Richard's equation, which describes physically the rate of volumetric water content change over time on a chosen point of space. Picard's iteration method and SOR (Successive Over-Relaxation) methods are used for solving numerically the Richard's differential equation in the C code.
+The goal of this project is to study how the composition of a semi saturated soil (in terms of percentage of sand, silt, clay and its bulk density) affects the infiltration of pure water in 3 dimensions. For this, we created a mesh of 30 (x) by 30 (y) by 30 (z) nods that are each distant of 2 cm, so a 60 cm by 60 cm by 60 cm mesh. For computation, we used the 3D extended Richard's equation, which describes physically the rate of volumetric water content change over time on a chosen point of space. Picard's iteration method and SOR (Successive Over-Relaxation) methods are used for solving numerically the Richard's differential equation in the C code. To get the values of the matric potential of the soil that depends on the soil composition, the ROSETTA-SOIL librairy in python is used, these values are send to the C code that use them to solve the Richard's equation. Then the values on each point of space at certain instant of interest (every 15 min +- 1 min) are exported in MATLAB as .csv file for plotting and analysing purposes.
 
 ### Input files
 
