@@ -1,0 +1,3 @@
+gcc -Wall computation.c VG_Function.c load_rosetta_est_params.c -o computation -lm
+
+./computation
