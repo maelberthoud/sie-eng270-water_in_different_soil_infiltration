@@ -8,19 +8,20 @@ cd "$PROJECT_DIR"
 # Create output directories 
 mkdir -p data results
 
-# running the code python and move the file .txt to data
+# Enter "data" directory like this the programs read from and write into it dirctly
+cd data
+
 echo "=== 1. Running estimparam.py ==="
-python3 src/estimparam.py
-mv -f ./*.txt data/
+python3 ../src/estimparam.py
 
-# running the executable C and move all files .csv to data
 echo "=== 2. Running compiled C program from bin/ ==="
-./bin/computation
-mv -f ./*.csv data/
+../bin/computation
 
-# running the matlab file and moving the modelization video and vertical concentration profile 
 echo "=== 3. Running visualization.m with MATLAB ==="
-matlab -batch "addpath('src'); run('src/visualization.m');"
-mv -f ./*.mp4.avi ./*.png results/
+matlab -batch "addpath('../src'); run('../src/visualization.m');"
+
+# Move final outputs to results/ and return to project root directory
+mv -f ./*.mp4.avi ./*.png ../results/
+cd "$PROJECT_DIR"
 
 echo "=== Pipeline completed ==="
