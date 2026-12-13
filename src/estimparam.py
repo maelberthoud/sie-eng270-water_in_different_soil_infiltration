@@ -2,7 +2,7 @@
 
 from rosetta import rosetta
 
-# reading from the imput file "soil_imput.txt" the values of soil composition:
+# reading from the imput file "soil_input.txt" the values of soil composition:
 # input soil data of our spot: [sand %, silt %, clay %, bulk density [g/cm^3]]
 with open("soil_input.txt", "r") as f:
     soil_data = [float(x) for x in f.read().replace(",", " ").split()]
