@@ -20,25 +20,35 @@ The detailed report of this project can be found in "docs/" as a pdf. It precisl
 
 ### Dependencies
 
-Describe the operating system, programs (MATLAB/Python/C), version numbers, and external packages that need to be installed to run the program. Canonically, it should run on the SIE Linux VDI, but if you require a different configuration (e.g., more updated MATLAB version) you can state it here.
+The program has been developed and it corectly works on the SIE Linux VDI, which has Linux Ubuntu 20.04.6 as operating system, while the shell used to run "run_project.sh" is GNU Bash
+For the specific code languages:
+* The C-compiler needed is GCC 9.4.0;
+* The Python version is 3.8.10 two additional packages: "rosetta-soil" (which requires local installation by the user with "pip install rosetta-soil") and "numpy" in its version 1.17.4 (which is in the default "pip list"in the SIE Linux VDI environment);
+* MATLAB version is R2022b
 
 ### Build
 
-Describe how the C program should be compiled (using gcc or mex). The executable or shared object file can be placed in the "bin/" directory.
+With the shell GNU Bash navigate in the root directory of the repository previously locally downloaded, then compile the C file "computation.c" and place it in 'bin/' with:
+
+gcc -Wall src/computation.c src/VG_Function.c src/load_rosetta_est_params.c -o bin/computation -lm
 
 ### Execute
 
-Describe how the program should be executed. Ideally, it will be automated to one line of code in a terminal running Bash (e.g., `matlab -batch src/myscript`), with the outputs generated to "results/".
+From the project root directory in the GNU Bash terminal you already were in to compile the C file, run the entire pipeline of the project with:
+
+bash run_project.sh
+
+The outputs of the program will appear in the "results/" folder.
 
 ## Contributors
 
-List the authors of the code.
+Maël Berthoud-Dit-Gallon, Giovanni Mora
 
 ## Acknowledgments
 
 ### Data sources
 
-Describe sources of data here.
+The only data werw the soil's ones. We got them via 
 
 ### Code
 
