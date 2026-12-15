@@ -2,10 +2,13 @@
 
 ## Project Description
 
-The goal of this project is to study how the composition of a semi saturated soil (in terms of percentage of sand, silt, clay and its bulk density) affects the infiltration of pure water in 3 dimensions. For this, we created a mesh of 30 (x) by 30 (y) by 30 (z) nods that are each distant of 2 cm, so a 60 cm by 60 cm by 60 cm mesh. For computation, we used the 3D extended Richard's equation, which describes physically the rate of volumetric water content change over time on a chosen point of space. Picard's iteration method and SOR (Successive Over-Relaxation) methods are used for solving numerically the Richard's differential equation in the C code. To get the values of the matric potential of the soil that depends on the soil composition, the ROSETTA-SOIL librairy in python is used, these values are send to the C code that use them to solve the Richard's equation. Then the values on each point of space at certain instant of interest (every 15 min +- 1 min) are exported in MATLAB as .csv file for plotting and analysing purposes.
+This project studies how the physical composition of a semi-saturated soil affects the infiltration of pure water in its vertical and horizontal gradient. Our project aim to modelize this in a hypothetical volume of 60x60x60 cm of soil.\
+To modelize this infiltration, we created a three-dimensional mesh of 30x30x30 nods whic are a 2 cm distance. We based our physical model on the Richard's equation, which describes the movement of water in an unsaturated porous medium. To resolve it we needed some specific hydraulic parameters, which we calculated via a specific library called "Rosetta" in python, then we did the calculation itself on C with the Picard's iteration method and eventually we plotted our date with MatLab.\
+Even though we could, we chose not to put the data in a 3D visualization, but rather doing the mean along one of the horizontal axis for the sake of clarity and quantitave and not just qualitative. The model visualization is done in a .mp4.avi video of 18 seconds with 9 frames, which corrisponds to the first two hours of infiltration. Another graphic we created to help with the analysis of the properties of different soils (e.g. the hydric retention) is the vertical mean water volumetric content profile. Both of the outoputs are spawned in the results/ folder.\
+In our study, and in specific in the report, we compare three different soils of the Swiss Plateau, but it right to point out the fact that this repository and these codes are thoght for a specific terrain. In the case the user wanted to check our results or just modelize other terrain he only needs to go in the data/ folder, into the soil_input.txt file, and change the soil composition from there.
 
 ### Input files
-
+ 
 The program needs just a .txt file in input which is located into "data/" under the name of "soil_input". In it there are going to be the specific soil's data separated by commas in this exact order: sand %, silt %, clay %, bulk density [g/cm^3].  
 
 ### Output files
@@ -48,8 +51,13 @@ Maël Berthoud-Dit-Gallon, Giovanni Mora
 
 ### Data sources
 
-The only data werw the soil's ones. We got them via 
+The only data were the soil's ones. 
 
+We got the compositions of the differents soils from: \
+the eighth version of the Swiss Soil Information System NABODAT dataset
+
+The soil bulk density was instead found from : \
+S. Gupta, S. Scheper, and C. Alewell, “Mapping Swiss soil bulk density at 30 m Resolution: Insights from Machine Learning, environmental Covariates, and national data,” International Journal of Applied Earth Observation and Geoinformation, vol. 146, p. 105112, Feb. 2026, doi: 10.1016/j.jag.2026.105112.
 ### Code
 
 Describe large code contributions not mentioned in the code itself (for small blocks of code or functions, sources can be cited in the code).
