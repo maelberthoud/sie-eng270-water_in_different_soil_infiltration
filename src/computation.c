@@ -20,12 +20,6 @@ int main(int argc, char * argv[]) {
         return 1;
     }
 
-    /* initialising semi-saturated soil */
-    for (int i = 0; i < N_TOTAL; i++) {
-        psi[i] = psi_from_theta(theta_init, &params); /* [cm] */
-        psi_old[i] = psi[i];
-    }
-
     /* loading soil parameters via .txt file from our python program; needing a 5 elemnts, gives 6 */
     load_rosetta_est_params("rosetta_parameters.txt", &params);
 
@@ -38,6 +32,12 @@ int main(int argc, char * argv[]) {
     printf("m %f\n", params.m);
     printf("ks_h %f\n", params.ks_h);
 
+    /* initialising semi-saturated soil */
+    double psi_init = psi_from_theta(theta_init, &params);
+    for (int i = 0; i < N_TOTAL; i++) {
+        psi[i] = psi_init; /* [cm] */
+        psi_old[i] = psi[i];
+    }
 
     /* numerical parameters for Picard iteration and SOR iterative solver */
     int picard_max = 12;
