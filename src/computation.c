@@ -7,7 +7,7 @@
 int main(int argc, char * argv[]) {
 
     /* allocating space for the parameters array, with random values before loading from rosetta */
-    struct VGparams params = {0.09999, 0.454924, 0.0066938, 1.40028, 1.0 - (1.0 / 1.40028), 26.4143829 / 24.0, 1.38141729 / 24.0, -0.2757274835};
+    struct VGparams params = {1.0, 1.0, 1.0, 1.0, 1.0 - (1.0 / 1.0), 1.0 / 24.0, 1.0 / 24.0, 1.0};
 
 
     /* allocating dynamic array3D (resp 1D) */
@@ -27,10 +27,10 @@ int main(int argc, char * argv[]) {
     }
 
     /* loading soil parameters via .txt file from our python program; needing a 7 elemnts, gives 8 */
-    load_rosetta_est_params("rosetta_parameters_1.txt", &params);
+    load_rosetta_est_params("rosetta_parameters.txt", &params);
 
     /* check loading of new params */
-    printf("check loading of new params.\n");
+    printf("Printing Van Genuchten parameters:\n");
     printf("tr %f\n", params.theta_r);
     printf("ts %f\n", params.theta_s);
     printf("alpha %f\n", params.alpha);
@@ -49,11 +49,9 @@ int main(int argc, char * argv[]) {
     /* steps where .csv file will be exported */
     double export_step = 0;
     double export_steps[N_EXPORT_STEPS + 1];
-    printf("steps double\n");
     for (int n = 0; n < N_EXPORT_STEPS + 1; n++) {
         export_steps[n] = export_step;
         export_step += DELTA_EXPORT_STEPS;
-        printf("export step %d is %.4f.\n", n, export_steps[n]);
     }
 
     /* changing the steps from double to integers and increasing them by a factor 100, for further comparison purposes */
