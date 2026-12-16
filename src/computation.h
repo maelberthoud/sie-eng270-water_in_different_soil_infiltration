@@ -31,8 +31,6 @@ struct VGparams {
     double n;
     double m;
     double ks_h;
-    double k0_h;
-    double L;
 };
 
 /* quick function for every files */
