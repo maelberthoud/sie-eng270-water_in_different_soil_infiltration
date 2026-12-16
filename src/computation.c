@@ -18,11 +18,11 @@ int main(int argc, char * argv[]) {
     if (!psi || !psi_old || !psi_pic) {
         fprintf(stderr, "Allocation error\n");
         return 1;
-    } // TBA delete
+    }
 
     /* initialising semi-saturated soil */
     for (int i = 0; i < N_TOTAL; i++) {
-        psi[i] = -250.0; /* [cm] */ // TBA -250
+        psi[i] = -250.0; /* [cm] */
         psi_old[i] = psi[i];
     }
 
@@ -57,11 +57,9 @@ int main(int argc, char * argv[]) {
     }
 
     /* changing the steps from double to integers and increasing them by a factor 100, for further comparison purposes */
-    printf("steps int * 100\n");
     int exports_steps_int_100[N_EXPORT_STEPS + 1];
     for (int n = 0; n < N_EXPORT_STEPS + 1; n++) {
         exports_steps_int_100[n] = (int)(export_steps[n] * 100.0);
-        printf("the export step %d is %d\n", n, exports_steps_int_100[n]);
     }
 
     /* boolean array to check if .csv of interest has been already exported */
@@ -77,18 +75,12 @@ int main(int argc, char * argv[]) {
     /* temporal iteration */
     printf("total step equal %d.\n", t_steps_TOTAL);
 
-    int final_step = 1;
+    int final_step = 0; /* initializing, updated at each time step iteration */
 
     for (int step = 0; step < t_steps_TOTAL + 1; step++) {
         double t = step * DT;
 
-        printf("step %d at time t %.4f.\n", step, t);
-    }    
-
-    for (int step = 0; step < t_steps_TOTAL + 1; step++) {
-        double t = step * DT;
-
-        printf("the step %d at time t %.4f is in progress.\n", step, t);
+        printf("the step %d out of %d at time t %.4f is in progress.\n", step, t_steps_TOTAL, t);
 
         /* Picard iteration: linearisation */
         for (int picard = 0; picard < picard_max; picard++) {
@@ -126,9 +118,6 @@ int main(int argc, char * argv[]) {
                             double Kzp_n = K_from_psi(psi[zp], &params);
 
                             /* mean values at the intrface between the mesh */
-
-                            // TBA: see what happen if no mean values
-
                             double Kxm = 0.5 * (Ki + Kxm_n);
                             double Kxp = 0.5 * (Ki + Kxp_n);
                             double Kym = 0.5 * (Ki + Kym_n);
@@ -142,9 +131,6 @@ int main(int argc, char * argv[]) {
                             double az = DT / (DZ * DZ);
 
                             /* diagonal coefficient for the c_idx mesh (the running one) */
-
-                            //need to put that developpement in the documentation report
-
                             double diag = Ci + ax * (Kxp + Kxm) + ay * (Kyp + Kym) + az * (Kzp + Kzm);
 
                             /* gravitation term */
@@ -179,16 +165,14 @@ int main(int argc, char * argv[]) {
                         double dist_sq = rx * rx + ry * ry;
 
                         if (t <= spill_period_h && dist_sq <= spill_radius_cm * spill_radius_cm) {
-                            /* value for psi for near saturation ~<= 0 in the spill active zone */
+                            /* value for psi for near saturation ~= -0 in the spill active zone */
                             psi_pic[id3(ix, iy, 0)] = -1.0; /* cm */
                         }
                         else {
                             psi_pic[id3(ix, iy, 0)] = psi_pic[id3(ix, iy, 1)];
                         }
+                        
                         /* for the base at the very bottom iz max = NZ - 1, we put no gradiient condition */
-
-                        // TBA
-
                         psi_pic[id3(ix, iy, NZ - 1)] = psi_pic[id3(ix, iy, NZ - 2)];
                     }
                 }
@@ -216,7 +200,6 @@ int main(int argc, char * argv[]) {
         char file_name[64]; /* saving space for the name of each .csv file */
         double t_current = (step + 1) * DT; /* current step of time after calculation of new psi */
         int t_current_int_100 = (int)(t_current * 100);
-        printf("t_current_int_100 is %d\n", t_current_int_100);
 
         /* comparison between current time and instants of interest (that we want to export) */
         for (int n = 0; n < N_EXPORT_STEPS + 1; n++) {
@@ -268,7 +251,3 @@ int main(int argc, char * argv[]) {
 
     return 0;
 }
-
-// gcc -Wall computation.c VG_Function.c load_rosetta_est_params.c -o computation -lm
-
-// ./computation
