@@ -7,7 +7,7 @@
 int main(int argc, char * argv[]) {
 
     /* allocating space for the parameters array, with random values before loading from rosetta */
-    struct VGparams params = {0.09999, 0.454924, 0.0066938, 1.40028, 1.0 - (1.0 / 1.40028), 26.4143829 / 24.0};
+    struct VGparams params = {0.08856, 0.44553, -2.40796, 0.17612, 1.0 - (1.0 / 0.17612), 26.4143829 / 24.0};
 
 
     /* allocating dynamic array3D (resp 1D) */
