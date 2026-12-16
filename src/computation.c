@@ -7,7 +7,7 @@
 int main(int argc, char * argv[]) {
 
     /* allocating space for the parameters array, with random values before loading from rosetta */
-    struct VGparams params = {1.0, 1.0, 1.0, 1.0, 1.0 - (1.0 / 1.0), 1.0 / 24.0, 1.0 / 24.0, 1.0};
+    struct VGparams params = {0.09999, 0.454924, 0.0066938, 1.40028, 1.0 - (1.0 / 1.40028), 26.4143829 / 24.0};
 
 
     /* allocating dynamic array3D (resp 1D) */
@@ -26,19 +26,17 @@ int main(int argc, char * argv[]) {
         psi_old[i] = psi[i];
     }
 
-    /* loading soil parameters via .txt file from our python program; needing a 7 elemnts, gives 8 */
+    /* loading soil parameters via .txt file from our python program; needing a 5 elemnts, gives 6 */
     load_rosetta_est_params("rosetta_parameters.txt", &params);
 
     /* check loading of new params */
-    printf("Printing Van Genuchten parameters:\n");
+    printf("Van Genuchten parameters:\n");
     printf("tr %f\n", params.theta_r);
     printf("ts %f\n", params.theta_s);
     printf("alpha %f\n", params.alpha);
     printf("n %f\n", params.n);
     printf("m %f\n", params.m);
     printf("ks_h %f\n", params.ks_h);
-    printf("k0_h %f\n", params.k0_h);
-    printf("L %f\n", params.L);
 
 
     /* numerical parameters for Picard iteration and SOR iterative solver */
@@ -58,6 +56,7 @@ int main(int argc, char * argv[]) {
     int exports_steps_int_100[N_EXPORT_STEPS + 1];
     for (int n = 0; n < N_EXPORT_STEPS + 1; n++) {
         exports_steps_int_100[n] = (int)(export_steps[n] * 100.0);
+        printf("the export step %d is %d\n", n, exports_steps_int_100[n]);
     }
 
     /* boolean array to check if .csv of interest has been already exported */
@@ -73,7 +72,7 @@ int main(int argc, char * argv[]) {
     /* temporal iteration */
     printf("total step equal %d.\n", t_steps_TOTAL);
 
-    int final_step = 0; /* initializing, updated at each time step iteration */
+    int final_step = 1; /* initializing */
 
     for (int step = 0; step < t_steps_TOTAL + 1; step++) {
         double t = step * DT;
@@ -83,7 +82,7 @@ int main(int argc, char * argv[]) {
         /* Picard iteration: linearisation */
         for (int picard = 0; picard < picard_max; picard++) {
 
-            /* putting every psi in psi_pic */
+            /* putting every psi in psi_iter */
             for (int i =0; i < N_TOTAL; i++) {
                 psi_pic[i] = psi[i];
             }
@@ -163,14 +162,16 @@ int main(int argc, char * argv[]) {
                         double dist_sq = rx * rx + ry * ry;
 
                         if (t <= spill_period_h && dist_sq <= spill_radius_cm * spill_radius_cm) {
-                            /* value for psi for near saturation ~= -0 in the spill active zone */
+                            /* value for psi for near saturation ~<= 0 in the spill active zone */
                             psi_pic[id3(ix, iy, 0)] = -1.0; /* cm */
                         }
                         else {
                             psi_pic[id3(ix, iy, 0)] = psi_pic[id3(ix, iy, 1)];
                         }
-                        
                         /* for the base at the very bottom iz max = NZ - 1, we put no gradiient condition */
+
+                        // TBA
+
                         psi_pic[id3(ix, iy, NZ - 1)] = psi_pic[id3(ix, iy, NZ - 2)];
                     }
                 }
