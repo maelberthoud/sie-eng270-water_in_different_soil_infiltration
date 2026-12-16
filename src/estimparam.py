@@ -20,8 +20,8 @@ mean_params, stdev_params, model_codes = rosetta(3, soil_data)
 # the parameters are, in order, 1) theta_r, Residual volumetric water content [cm^3/cm^3]
 #                               2) theta_s, Saturated volumetric water content [cm^3/cm^3]
 #                               3) alpha (log10 based), Retention shape parameter [1/cm]
-#                               4) n (or n_par) (log10 based)
-#                               5) Ksat (log10 based), Saturated hydraulic conductivity [cm/day
+#                               4) n (or n_par) (log10 based) [-]
+#                               5) Ksat (log10 based), Saturated hydraulic conductivity [cm/day]
 
 #transforming into non-log10 base
 
