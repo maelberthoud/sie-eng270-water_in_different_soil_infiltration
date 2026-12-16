@@ -2,6 +2,9 @@
 #define COMPUTATION_H
 
 /* Dimension of the the 3D mesh and the time steps parameters */
+
+#define theta_init 0.20 /* [-] */
+
 #define NX (30 + 2)
 #define NY (30 + 2)
 #define NZ (30 + 2)
