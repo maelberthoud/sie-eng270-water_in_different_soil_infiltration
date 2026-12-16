@@ -19,12 +19,15 @@ mean_params, stdev_params, model_codes = rosetta(3, soil_data)
 
 # the parameters are, in order, 1) theta_r, Residual volumetric water content [cm^3/cm^3]
 #                               2) theta_s, Saturated volumetric water content [cm^3/cm^3]
-#                               3) alpha, Retention shape parameter [1/cm]
-#                               4) n(n_par), 
-#                               5) Ksat, Saturated hydraulic conductivity [cm/day]
-#                               6) K0, Unsaturated hydraulic conductivity matching point [cm/day]
-#                               7) L, Unsaturated conductivity exponent
+#                               3) alpha (log10 based), Retention shape parameter [1/cm]
+#                               4) n (or n_par) (log10 based)
+#                               5) Ksat (log10 based), Saturated hydraulic conductivity [cm/day
 
+#transforming into non-log10 base
+
+mean_params[0][2] = 10**mean_params[0][2]
+mean_params[0][3] = 10**mean_params[0][3]
+mean_params[0][4] = 10**mean_params[0][4]
 
 # creating .txt file for code in C
 with open("rosetta_parameters.txt", mode="w", encoding="utf-8") as f:
