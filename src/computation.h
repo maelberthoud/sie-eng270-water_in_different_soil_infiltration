@@ -48,6 +48,7 @@ static inline double clamp_d(double val, double min_val, double max_val) {
 }
 
 /* Prototypes of functions */
+double psi_from_theta(double theta, struct VGparams * p);
 double theta_from_psi(double psi, struct VGparams * p);
 double C_from_psi(double psi, struct VGparams * p);
 double K_from_psi(double psi, struct VGparams * p);
