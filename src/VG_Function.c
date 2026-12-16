@@ -3,6 +3,32 @@
 
 /* psi is the matric potential, is dependant of his neighbourhood over time */
 
+/* compute psi from volumetric water content, to INITIALISE every 3 soils with different VG parameters with the same volumetric water content */
+/* psi is determined analyticaly */
+double psi_from_theta(double theta, struct VGparams * p) {
+    double span = p->theta_s - p->theta_r;
+
+    if (theta >= p->theta_s) {
+        return 0.0; /* saturation */
+    }
+
+    if (theta <= p->theta_r) {
+        /* minimal value if theta is below the retention theta of the soil, avoid -infinity convergence */
+        return -1e6;
+    }
+
+    double se = (theta - p->theta_r) / span;
+    se = clamp_d(se, 1e-9, 1.0); /* not 0.0 to avoid division by zero furthermore */
+
+    double term = pow(se, -1.0 / p->m) - 1.0;
+    if (term < 0.0) {
+        term = 0.0;
+    }
+
+    double abs_psi = pow(term, 1.0 / p->n) / p->alpha;
+    return -abs_psi;
+}
+
 /* compute volumetric water content from psi and other soil parameters calculeted from rosetta */
 double theta_from_psi(double psi, struct VGparams * p) {
     if (psi >= 0.0) return p->theta_s; /* saturated */
