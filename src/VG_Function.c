@@ -12,7 +12,7 @@ double theta_from_psi(double psi, struct VGparams * p) {
     return p->theta_r + (p->theta_s - p->theta_r) / pow(1.0 + term, p->m);
 }
 
-/* compute specific moisture capacity dependant of psi amd other VG parameters, C(psi) = dtheta/dpsi */
+/* compute specific moisture capacity (~ psi), C(psi) = dtheta/dpsi */
 double C_from_psi(double psi, struct VGparams * p) {
     if (psi >= 0.0) return 1e-4; /* saturated */
 
@@ -22,11 +22,11 @@ double C_from_psi(double psi, struct VGparams * p) {
     return fmax(dth_dpsi, 1e-7);
 }
 
-/* compute hydraulic conductivity dependant of psi amd other VG parameters */
+/* compute hydraulic conductivity (~psi) */
 double K_from_psi(double psi, struct VGparams * p) {
     if (psi >= 0.0) return p->ks_h; /* saturated */
     double denom = p->theta_s - p->theta_r;
-    if (denom <= 1e-12) return p->k0_h; /* unsaturated hydraulic conductivity matching point (prevent division by 0.0 and follows Van Genuchten Mualem relations */
+    if (denom <= 1e-12) return p->ks_h;
 
     double se = (theta_from_psi(psi, p) - p->theta_r) / denom;
     se = clamp_d(se, 0.0, 1.0);
@@ -36,6 +36,6 @@ double K_from_psi(double psi, struct VGparams * p) {
     one_minus_se_inv_m = clamp_d(one_minus_se_inv_m, 0.0, 1.0);
 
     double bracket = 1.0 - pow(one_minus_se_inv_m, p->m);
-    double k_unsat = p->k0_h * pow(se, p->L) * (bracket * bracket);
+    double k_unsat = p->ks_h * pow(se, 0.5) * (bracket * bracket);
     return fmax(k_unsat, 1e-12);
 }
