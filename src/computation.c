@@ -78,7 +78,7 @@ int main(int argc, char * argv[]) {
     for (int step = 0; step < t_steps_TOTAL + 1; step++) {
         double t = step * DT;
 
-        printf("the step %d out of %d at time t %.4f is in progress.\n", step, t_steps_TOTAL, t);
+        printf("the step %d out of %d at time t %.4f is in progress.\n", step, t_steps_TOTAL - 1, t);
 
         /* Picard iteration: linearisation */
         for (int picard = 0; picard < picard_max; picard++) {
