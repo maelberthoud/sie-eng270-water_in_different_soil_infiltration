@@ -1,7 +1,7 @@
 #ifndef COMPUTATION_H
 #define COMPUTATION_H
 
-/* Dimension of the the 3D mesh and the time steps parameters */
+/* Defining initial volumetric water content, dimension of the 3D mesh and the time steps parameters */
 
 #define theta_init 0.20 /* [-] */
 
