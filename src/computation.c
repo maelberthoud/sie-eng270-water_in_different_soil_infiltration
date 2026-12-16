@@ -93,7 +93,7 @@ int main(int argc, char * argv[]) {
         /* Picard iteration: linearisation */
         for (int picard = 0; picard < picard_max; picard++) {
 
-            /* putting every psi in psi_iter */
+            /* putting every psi in psi_pic */
             for (int i =0; i < N_TOTAL; i++) {
                 psi_pic[i] = psi[i];
             }
