@@ -22,7 +22,7 @@ int main(int argc, char * argv[]) {
 
     /* initialising semi-saturated soil */
     for (int i = 0; i < N_TOTAL; i++) {
-        psi[i] = -250.0; /* [cm] */
+        psi[i] = psi_from_theta(theta_init, &params); /* [cm] */
         psi_old[i] = psi[i];
     }
 
