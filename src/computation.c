@@ -168,10 +168,8 @@ int main(int argc, char * argv[]) {
                         else {
                             psi_pic[id3(ix, iy, 0)] = psi_pic[id3(ix, iy, 1)];
                         }
+                        
                         /* for the base at the very bottom iz max = NZ - 1, we put no gradiient condition */
-
-                        // TBA
-
                         psi_pic[id3(ix, iy, NZ - 1)] = psi_pic[id3(ix, iy, NZ - 2)];
                     }
                 }
