@@ -56,7 +56,6 @@ int main(int argc, char * argv[]) {
     int exports_steps_int_100[N_EXPORT_STEPS + 1];
     for (int n = 0; n < N_EXPORT_STEPS + 1; n++) {
         exports_steps_int_100[n] = (int)(export_steps[n] * 100.0);
-        printf("the export step %d is %d\n", n, exports_steps_int_100[n]);
     }
 
     /* boolean array to check if .csv of interest has been already exported */
