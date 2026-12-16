@@ -1,12 +1,13 @@
 ### estimation of the soil hydraulic parameters for the Mualem-van Genuchten model of unsaturated soil hydraulic properties
 
-from rosetta import rosetta
+from rosetta import rosetta, SoilData
 
 # reading from the imput file "soil_input.txt" the values of soil composition:
 # input soil data of our spot: [sand %, silt %, clay %, bulk density [g/cm^3]]
 with open("soil_input.txt", "r") as f:
     soil_data = [float(x) for x in f.read().replace(",", " ").split()]
 
+soil_data = SoilData.from_array([soil_data])
 
 # Run Rosetta version 3 estimation
 mean_params, stdev_params, model_codes = rosetta(3, soil_data)
@@ -15,11 +16,6 @@ mean_params, stdev_params, model_codes = rosetta(3, soil_data)
 #                 2) the standard deviations of these parameters;
 #                 3) an arrey with the type of intern model used by Rosetta to calculate them.
 
-
-print("Estimated Parameter Means:", "\n")
-
-for param in mean_params[0]:
-    print(param, "\n")
 
 # the parameters are, in order, 1) theta_r, Residual volumetric water content [cm^3/cm^3]
 #                               2) theta_s, Saturated volumetric water content [cm^3/cm^3]
@@ -31,7 +27,7 @@ for param in mean_params[0]:
 
 
 # creating .txt file for code in C
-with open("rosetta_parameters_3.txt", mode="w", encoding="utf-8") as f:
+with open("rosetta_parameters.txt", mode="w", encoding="utf-8") as f:
     for i, param in enumerate(mean_params[0]):
         if i == 0:
             f.write(str(param) + ", ")
