@@ -27,7 +27,7 @@ The program has been developed and it corectly works on the SIE Linux VDI, which
 For the specific code languages:
 * The C-compiler needed is GCC 9.4.0;
 * The Python version is 3.8.10 two additional packages: "rosetta-soil" (which requires local installation by the user with "pip install rosetta-soil") and "numpy" in its version 1.17.4 (which is in the default "pip list"in the SIE Linux VDI environment);
-* MATLAB version is R2022b
+* MATLAB version is R2021b
 
 ### Build
 
