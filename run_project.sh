@@ -34,20 +34,21 @@ mkdir -p results
 # FIRST SOIL
 #
 
-printf "\nMODELIZING THE FIRST SOIL\n"
+printf "\nMODELIZING THE FIRST SOIL"
+printf ""
 
 # Enter into the specific soil's "data" directory, like this the programs read from and write into it dirctly
 cd "data/1st soil"
 
-echo "=== 1) 1. Running estimparam.py ==="
+echo "1) 1. Running estimparam.py"
 python3 ../../src/estimparam.py
 
-echo "=== 1) 2. Running compiled C program from bin/ ==="
+echo "1) 2. Running compiled C program from bin/"
 ../../bin/computation
 
 # Moving the MatLab file into the current data folder temporally, otherwise it can't read the .csv files
 mv ../../src/visualization.m .
-echo "=== 1) 3. Running visualization.m with MATLAB ==="
+echo "1) 3. Running visualization.m with MATLAB"
 matlab -batch "run('visualization.m');"
 
 # Move final outputs to results
@@ -58,20 +59,21 @@ mv -f water_absorption.mp4.avi ../../results/1_water_absorption.mp4.avi
 # SECOND SOIL
 #
 
-printf "\nMODELIZING NOW THE SECOND SOIL\n"
+printf "\nMODELIZING NOW THE SECOND SOIL"
+printf ""
 
 # Changing to the new data directory ("2nd soil")
 cd "$PROJECT_DIR/data/2nd soil"
 
-echo "=== 2) 1. Running estimparam.py ==="
+echo "2) 1. Running estimparam.py"
 python3 ../../src/estimparam.py
 
-echo "=== 2) 2. Running compiled C program from bin/ ==="
+echo "2) 2. Running compiled C program from bin/"
 ../../bin/computation
 
 # Moving again the MatLab file into the current data folder temporally
 mv "../1st soil/visualization.m" .
-echo "=== 2) 3. Running visualization.m with MATLAB ==="
+echo " 2) 3. Running visualization.m with MATLAB "
 matlab -batch "run('visualization.m');"
 
 # Move final outputs to results
@@ -82,20 +84,21 @@ mv -f water_absorption.mp4.avi ../../results/2_water_absorption.mp4.avi
 # THIRD SOIL
 #
 
-printf "\nMODELIZING NOW THE THIRD SOIL\n"
+printf "\nMODELIZING NOW THE THIRD SOIL"
+printf ""
 
 # Changing to the new data directory ("3rd soil")
 cd "$PROJECT_DIR/data/3rd soil"
 
-echo "=== 3) 1. Running estimparam.py ==="
+echo "3) 1. Running estimparam.py"
 python3 ../../src/estimparam.py
 
-echo "=== 3) 2. Running compiled C program from bin/ ==="
+echo "3) 2. Running compiled C program from bin/ "
 ../../bin/computation
 
 # Moving again the MatLab file into the current data folder temporally
 mv "../2nd soil/visualization.m" .
-echo "=== 3) 3. Running visualization.m with MATLAB ==="
+echo "3) 3. Running visualization.m with MATLAB"
 matlab -batch "run('visualization.m');"
 
 # Move final outputs to results
