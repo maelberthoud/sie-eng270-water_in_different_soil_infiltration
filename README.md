@@ -4,16 +4,16 @@
 
 This project studies how the physical composition of a semi-saturated soil affects the infiltration of pure water in its vertical and horizontal gradient. Our project aim to modelize this in a hypothetical volume of 60x60x60 cm of soil.\
 To modelize this infiltration, we created a three-dimensional mesh of 30x30x30 nods whic are a 2 cm distance. We based our physical model on the Richard's equation, which describes the movement of water in an unsaturated porous medium. To resolve it we needed some specific hydraulic parameters, which we calculated via a specific library called "Rosetta" in python, then we did the calculation itself on C with the Picard's iteration method and eventually we plotted our date with MatLab.\
-Even though we could, we chose not to put the data in a 3D visualization, but rather doing the mean along one of the horizontal axis for the sake of clarity and quantitave and not just qualitative. The model visualization is done in a .mp4.avi video of 18 seconds with 9 frames, which corrisponds to the first two hours of infiltration. Another graphic we created to help with the analysis of the properties of different soils (e.g. the hydric retention) is the vertical mean water volumetric content profile. Both of the outoputs are spawned in the results/ folder.\
-In our study, and in specific in the report, we compare three different soils of the Swiss Plateau, but it right to point out the fact that this repository and these codes are thoght for a specific terrain. In the case the user wanted to check our results or just modelize other terrain he only needs to go in the data/ folder, into the soil_input.txt file, and change the soil composition from there.
+Even though we could, we chose not to put the data in a 3D visualization, but rather doing the mean along one of the horizontal axis for the sake of clarity and quantitave and not just qualitative figures. The model visualization is done in a .mp4.avi video of 18 seconds with 9 frames, which corrisponds to the first two hours of infiltration. Another graphic we created to help with the analysis of the properties of different soils (e.g. the hydric retention) is the vertical mean water volumetric content profile. Both of the outoputs are spawned in the results/ folder.\
+In our study, and in specific in the report, we compare three different soils of the Swiss Plateau, but it's correct to point out the fact that these codes are thoght for a specific terrain. We have so created a Shell file automatizing the process of concatenating the three modelizations for different soils, but it is in facts the use, three time in a row, of our program. We did this to give the opportunity to the user of getting in the "results/" folder exactly the files (videos and vertical profiles) which we also obteined and used for the analysis in the report. It's, by the way, really simple to change the soils' parameters in the soil_input.txt files inside the specific sub-folders in "data/", we have taken three terrains on the Swiss Plateau, but the code is generally valid under our composition semplifications. In addition to this, the shell is also intuitivly modular. If the user wanted to compare one more soil (ore several more), he would just need to duplicate one sub-folder in "data/" (augmenting of one the numeration, e.g. "4thsoil"), then go into the shell file, copy the code from line 32 to line 56, paste it before the last line and update the numeration of that soil.
 
 ### Input files
- 
-The program needs just a .txt file in input which is located into "data/" under the name of "soil_input". In it there are going to be the specific soil's data separated by commas in this exact order: sand %, silt %, clay %, bulk density [g/cm^3].  
+
+The program needs, for these three terrains analysis, just a .txt file in input named "soil_input" for every soil. They are located into "data/" inside the designated sub-folders called "i-th soil". In them there are the specific soil's data separated by commas in this exact order: sand %, silt %, clay %, bulk density [g/cm^3].  
 
 ### Output files
 
-The program has two output helping the water's infiltration analysis for a specific soil. The first one is a graphic in a .png file showing the evolution of the soil's volumetric water content profile with rapport to z-axis (deepness); while the second one is a short video in .mp4.avi format and which shows the mean water's concentration from the side view, it is therfore a lateral visualization of the infiltration's modelization to have an idea of the actual physical distribution of the water.
+The program has, for every soil, two output helping the water's infiltration analysis for a specific soil. The first one is a graphic in a .png file showing the evolution of the soil's volumetric water content profile with rapport to z-axis (deepness); while the second one is a short video in .mp4.avi format and which shows the mean water's concentration from the side view, it is therfore a lateral visualization of the infiltration's modelization to have an idea of the actual physical distribution of the water.
 
 ### Report
 
@@ -58,9 +58,10 @@ the eighth version of the Swiss Soil Information System NABODAT dataset
 
 The soil bulk density was instead found from : \
 S. Gupta, S. Scheper, and C. Alewell, “Mapping Swiss soil bulk density at 30 m Resolution: Insights from Machine Learning, environmental Covariates, and national data,” International Journal of Applied Earth Observation and Geoinformation, vol. 146, p. 105112, Feb. 2026, doi: 10.1016/j.jag.2026.105112.
+
 ### Code
 
-Describe large code contributions not mentioned in the code itself (for small blocks of code or functions, sources can be cited in the code).
+The code was entirely written by us except for a few minor sections:
 
-- taken from other programs
-- generated by LLMs (including documentation) - specify which LLM
+In the MatLab code we used "Gemini 3.6 Flash" to find some usefull fonctions, which we have then written by hand;
+In the shell file we have used "Gemini 3.6 Flash" to help us create the first two loops with the management of MatLab in the Pipeline (the first going from line 5 to line 13 and the second from line 21 to line 28);
