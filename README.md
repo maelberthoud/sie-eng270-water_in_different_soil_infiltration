@@ -23,7 +23,7 @@ The detailed report of this project can be found in "docs/" as a pdf. It precisl
 
 ### Dependencies
 
-The program has been developed and it corectly works on the SIE Linux VDI, which has Linux Ubuntu 20.04.6 as operating system, while the shell used to run "run_project.sh" is GNU Bash
+The program has been developed and it correctly works on the SIE Linux VDI, which has Linux Ubuntu 20.04.6 as operating system, while the shell used to run "run_project.sh" is GNU Bash
 For the specific code languages:
 * The C-compiler needed is GCC 9.4.0;
 * The Python version is 3.8.10 two additional packages: "rosetta-soil" (which requires local installation by the user with "pip install rosetta-soil") and "numpy" in its version 1.17.4 (which is in the default "pip list"in the SIE Linux VDI environment);
