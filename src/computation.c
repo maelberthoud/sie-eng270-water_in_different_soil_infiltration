@@ -164,6 +164,7 @@ int main(int argc, char * argv[]) {
                             /* value for psi for near saturation ~<= 0 in the spill active zone */
                             psi_pic[id3(ix, iy, 0)] = -1.0; /* cm */
                         }
+                         /* at the top i.e. z min = 0, we impose no gradient conditions */
                         else {
                             psi_pic[id3(ix, iy, 0)] = psi_pic[id3(ix, iy, 1)];
                         }
