@@ -14,7 +14,7 @@
 #define DY 2.0 /* cm */
 #define DZ 2.0 /* cm */
 #define DT 0.01 /* h */
-#define DT_INT_100 (int)(DT * 100)
+#define DT_INT_100 (int)(DT * 100) /* helps the instant comparison for exporting .csv files */
 #define T_TOTAL 2.0 /* h */
 #define t_steps_TOTAL (int)(T_TOTAL / DT) /* integer */
 
