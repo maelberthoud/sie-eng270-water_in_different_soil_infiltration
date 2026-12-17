@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Find MATLAB if it is not already in PATH
+if ! command -v matlab >/dev/null 2>&1; then
+    MATLAB_BIN="$(find /opt/matlab /opt/MATLAB /usr/local/MATLAB -maxdepth 3 -path "*/bin/matlab" -type f -executable 2>/dev/null | head -n 1 || true)"
+    if [[ -n "$MATLAB_BIN" ]]; then
+        export PATH="$(dirname "$MATLAB_BIN"):$PATH"
+    else
+        echo "Error: MATLAB executable not found. Add it to your PATH and rerun." >&2
+        exit 1
+    fi
+fi
+
 # Move to the project root directory (where this script is located)
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJECT_DIR"
