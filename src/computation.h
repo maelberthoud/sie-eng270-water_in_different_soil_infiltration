@@ -36,7 +36,7 @@ struct VGparams {
     double ks_h;
 };
 
-/* quick function for every files */
+/* quick function widely used in the whole C code */
 
 /* idx */
 static inline int id3(int ix, int iy, int iz) { /* static inline for time consumption save */
