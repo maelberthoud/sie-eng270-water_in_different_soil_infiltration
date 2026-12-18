@@ -10,7 +10,7 @@ if isempty(files)
 end
 
 % creating two matrix to then do a graph of the water content profile on z
-z_depth = (0:(30 - 1)) * 2; 
+z_depth = (0:(31 - 1)) * 2; 
 profilesAll = zeros(numel(z_depth), numel(files));
 Labels = strings(1, numel(files));
 
@@ -20,7 +20,7 @@ MXZmin = inf;
 MXZmax = -inf;
 for idx = 1:numel(files)
     tmp = readmatrix(files(idx).name);
-    tmp_3D = reshape(tmp, 30, 30, 30);
+    tmp_3D = reshape(tmp, 31, 31, 31);
     M_xz_tmp = squeeze(mean(permute(tmp_3D, [1, 3, 2]), 2));
     MXZmin = min(MXZmin, min(M_xz_tmp(:)));
     MXZmax = max(MXZmax, max(M_xz_tmp(:)));
@@ -40,8 +40,8 @@ for i = 1:numel(files)
     % reading the files .csv with the concentrations per cm^3 created in C
     M = readmatrix(files(i).name);
         
-    % reshaping the data in a 3D matrix with the correct axes: [x, y, z] = [30, 30, 30]
-    M3D = reshape(M, 30, 30, 30);
+    % reshaping the data in a 3D matrix with the correct axes: [x, y, z] = [31, 31, 31]
+    M3D = reshape(M, 31, 31, 31);
     N = permute(M3D, [1, 3, 2]);
         
     % doing the mean of the data long the y-axis and making the 2D matrix
@@ -65,7 +65,7 @@ for i = 1:numel(files)
     ax = axes(fig);
     hold(ax, 'on');
     
-    % coordinate vectors and grid for MXZ_norm (size: mx x mz = 30 x 50)
+    % coordinate vectors and grid for MXZ_norm (size: mx x mz = 31 x 31)
     [mx, mz] = size(MXZ_norm);
     [X, Z] = meshgrid(0:(mx-1), 0:(mz-1));
     X = 2 * X;
@@ -143,7 +143,7 @@ for i = 1:numel(files)
     end
 
     % doing the mean long the x-axis to get the profile of the
-    % concentration on z in one matrix (30 x nr. of instants)
+    % concentration on z in one matrix (31 x nr. of instants)
     profilesAll(:, i) = mean(M_xz, 1).';
     Labels(i) = time_inst;
 end
