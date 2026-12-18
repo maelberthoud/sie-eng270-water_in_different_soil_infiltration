@@ -34,8 +34,8 @@ mkdir -p results
 # FIRST SOIL
 #
 
-printf "\nMODELIZING THE FIRST SOIL"
-printf ""
+printf "MODELIZING THE FIRST SOIL\n"
+printf "\n"
 
 # Enter into the specific soil's "data" directory, like this the programs read from and write into it dirctly
 cd "data/1st soil"
@@ -59,8 +59,8 @@ mv -f water_absorption.mp4.avi ../../results/1_water_absorption.mp4.avi
 # SECOND SOIL
 #
 
-printf "\nMODELIZING NOW THE SECOND SOIL"
-printf ""
+printf "MODELIZING NOW THE SECOND SOIL\n"
+printf "\n"
 
 # Changing to the new data directory ("2nd soil")
 cd "$PROJECT_DIR/data/2nd soil"
@@ -84,8 +84,8 @@ mv -f water_absorption.mp4.avi ../../results/2_water_absorption.mp4.avi
 # THIRD SOIL
 #
 
-printf "\nMODELIZING NOW THE THIRD SOIL"
-printf ""
+printf "MODELIZING NOW THE THIRD SOIL\n"
+printf "\n"
 
 # Changing to the new data directory ("3rd soil")
 cd "$PROJECT_DIR/data/3rd soil"
