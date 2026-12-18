@@ -53,7 +53,7 @@ Maël Berthoud-dit-Gallon, Giovanni Mora
 
 The only data were the soil's ones. 
 
-We got the compositions of the different soils from: \
+We got the compositions (on request) of the different soils from: \
 The eighth version of the Swiss Soil Information System NABODAT dataset \
 May 2026 URL: https://ccsols.ch/fr/gestion-des-donnees/mise-a-disposition-dinformations-pedologiques/swiss-soil-dataset/ \
 
