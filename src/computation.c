@@ -25,12 +25,13 @@ int main(int argc, char * argv[]) {
 
     /* check loading of new params */
     printf("Van Genuchten parameters:\n");
-    printf("tr %f\n", params.theta_r);
-    printf("ts %f\n", params.theta_s);
+    printf("theta_r %f\n", params.theta_r);
+    printf("theta_s %f\n", params.theta_s);
     printf("alpha %f\n", params.alpha);
     printf("n %f\n", params.n);
     printf("m %f\n", params.m);
-    printf("ks_h %f\n", params.ks_h);
+    printf("K_sat [cm/hour] %f\n", params.ks_h);
+    printf("K_sat [cm/day] %f\n", params.ks_h * 24.0);
 
     /* initialising semi-saturated soil */
     double psi_init = psi_from_theta(theta_init, &params);
@@ -69,14 +70,14 @@ int main(int argc, char * argv[]) {
     }
 
     /* temporal iteration */
-    printf("total step equal %d.\n", t_steps_TOTAL);
+    printf("total step equal %d.\n", t_steps_TOTAL + 1);
 
     int final_step = 1; /* initializing */
 
     for (int step = 0; step < t_steps_TOTAL + 1; step++) {
         double t = step * DT;
 
-        printf("the step %d out of %d at time t %.4f is in progress.\n", step, t_steps_TOTAL - 1, t);
+        printf("the step %d out of %d at time t %.4f is in progress.\n", step, t_steps_TOTAL, t);
 
         /* Picard iteration: linearisation */
         for (int picard = 0; picard < picard_max; picard++) {
@@ -164,7 +165,6 @@ int main(int argc, char * argv[]) {
                             /* value for psi for near saturation ~<= 0 in the spill active zone */
                             psi_pic[id3(ix, iy, 0)] = -1.0; /* cm */
                         }
-                         /* at the top i.e. z min = 0, we impose no gradient conditions */
                         else {
                             psi_pic[id3(ix, iy, 0)] = psi_pic[id3(ix, iy, 1)];
                         }
