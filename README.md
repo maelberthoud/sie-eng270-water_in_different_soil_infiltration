@@ -13,11 +13,11 @@ The program needs, for these three-site analysis, just a .txt file in input name
 
 ### Output files
 
-The program has, for every soil, two outputs helping the water's infiltration analysis for a specific soil. The first one is a graphic in a .png file showing the evolution of the soil's volumetric water content profile with rapport to z-axis (depth); while the second one is a short video in .mp4.avi format showing the mean water content from the side view, it is therfore a lateral visualization of the infiltration modeling to have an idea of the actual physical distribution of the water.
+The program has, for every soil, two outputs helping the water's infiltration analysis for a specific soil. The first one is a graphic in a .png file showing the evolution of the soil's volumetric water content profile with rapport to z-axis (depth); while the second one is a short video in .mp4.avi format showing the mean water content from the side view, it is therefore a lateral visualization of the infiltration modeling to have an idea of the actual physical distribution of the water.
 
 ### Report
 
-The detailed report of this project can be found in "docs/" as a pdf. It precisly describes the used physical model and the exploited numerical approach. In addition to this, there are also shown the visual outputs of this program for differents terrains (so the videos and graphs) as well as their hydraulic and physical analysis.
+The detailed report of this project can be found in "docs/" as " Project report.pdf". It precisly describes the used physical model and the exploited numerical approach. In addition to this, there are also shown the visual outputs of this program for differents terrains (so the videos and graphs) as well as their hydraulic and physical analysis.
 
 ## Running the program
 
