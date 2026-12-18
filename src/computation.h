@@ -5,9 +5,9 @@
 
 #define theta_init 0.20 /* [-] */
 
-#define NX (30 + 2) /* + 2 because of boundary conditions */
-#define NY (30 + 2)
-#define NZ (30 + 2)
+#define NX (31 + 2) /* + 2 because of boundary conditions */
+#define NY (31 + 2)
+#define NZ (31 + 2)
 #define N_TOTAL (NX * NY * NZ)
 
 #define DX 2.0 /* cm */
