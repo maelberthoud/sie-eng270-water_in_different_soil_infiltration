@@ -34,6 +34,7 @@ mkdir -p results
 # FIRST SOIL
 #
 
+printf "\n"
 printf "MODELIZING THE FIRST SOIL\n"
 printf "\n"
 
@@ -59,6 +60,7 @@ mv -f water_absorption.mp4.avi ../../results/1_water_absorption.mp4.avi
 # SECOND SOIL
 #
 
+printf "\n"
 printf "MODELIZING NOW THE SECOND SOIL\n"
 printf "\n"
 
@@ -84,6 +86,7 @@ mv -f water_absorption.mp4.avi ../../results/2_water_absorption.mp4.avi
 # THIRD SOIL
 #
 
+printf "\n"
 printf "MODELIZING NOW THE THIRD SOIL\n"
 printf "\n"
 
