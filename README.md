@@ -64,12 +64,12 @@ S. Gupta, S. Scheper, and C. Alewell, “Mapping Swiss soil bulk density at 30 m
 
 The code was entirely written by us except for a few minor sections: \
 \
-In the C code we used "Gemini 3.6 Flash" in the explained following ways: \
-- we gave it the Picard and SOR methods adapted (by us) from literature in the purpose to show us how to structure a code that would use these method, but NOT to write the entire code ! (since we haven't learned it in our course already) the research of which method to use has been done by reading scientific literature \
-- estimating us how many Picards and SOR iteration the code would need \
-- showing us how to use the fscanf function to load empirically estimated parameters from the text file \
-- the static inline method to use function quickly (in the header file) \
-- the idea of a function that avoid numerical degeneration with the clamping method \
+In the C code we used "Gemini 3.6 Flash" in the explained following ways:
+- we gave it the Picard and SOR methods adapted (by us) from literature in the purpose to show us how to structure a code that would use these method, but NOT to write the entire code ! (since we haven't learned it in our course already) the research of which method to use has been done by reading scientific literature
+- estimating us how many Picards and SOR iteration the code would need
+- showing us how to use the fscanf function to load empirically estimated parameters from the text file
+- the static inline method to use function quickly (in the header file)
+- the idea of a function that avoid numerical degeneration with the clamping method
 \
 In the .tex code, we used "Gemini 3.6 Flash" to help us write mathematical functions properly \
 \
