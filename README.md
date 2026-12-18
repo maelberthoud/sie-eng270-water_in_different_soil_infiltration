@@ -73,5 +73,5 @@ In the C code we used "Gemini 3.6 Flash" in the explained following ways:
 
 In the .tex code, we used "Gemini 3.6 Flash" to help us write mathematical functions properly
 
-In the MatLab code we used "Gemini 3.6 Flash" to find some useful fonctions, which we have then written by hand;
-In the shell file we have used "Gemini 3.6 Flash" to help us create the first two loops with the management of MatLab in the Pipeline (the first going from line 5 to line 13 and the second from line 21 to line 28); \
+In the MatLab code we used "Gemini 3.6 Flash" to find some useful fonctions, which we have then written by hand; \
+In the shell file we have used "Gemini 3.6 Flash" to help us create the first two loops with the management of MatLab in the Pipeline (the first going from line 5 to line 13 and the second from line 21 to line 28);
